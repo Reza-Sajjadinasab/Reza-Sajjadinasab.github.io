@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reza Sajjadinasab</title>
-<meta name="description" content="Reza Sajjadinasab, Computer Engineering PhD candidate at Boston University. Machine learning, reinforcement learning, and compilers.">
+<meta name="description" content="Reza Sajjadinasab, Computer Engineering PhD candidate at Boston University. Machine learning, reinforcement learning, ML systems, and compilers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ nav .brand{white-space:nowrap}
   <div class="txt">
   <h1>Reza Sajjadinasab</h1>
   <p class="role">PhD Candidate, Computer Engineering &middot; Boston University</p>
-  <p class="lead">I build AI that learns efficiently when every attempt is costly, and I study how far we can trust what it has learned. My work spans reinforcement learning for autonomous driving and machine learning for compilers.</p>
+  <p class="lead">I build AI that learns efficiently when every attempt is costly, and I study how far we can trust what it has learned. My work spans reinforcement learning for autonomous driving, machine learning for compilers, and serving LLM agents.</p>
   <div class="links">
     <a class="btn" href="mailto:sajjadi@bu.edu"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>sajjadi@bu.edu</a>
     <a class="btn" href="cv.pdf"><svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8 12h8v1.5H8V12zm0 3h8v1.5H8V15zm0 3h5v1.5H8V18z"/></svg>CV</a>
@@ -114,8 +114,8 @@ nav .brand{white-space:nowrap}
 
 <section id="about">
   <h2>About</h2>
-  <p>I am a Computer Engineering PhD candidate at Boston University, co-advised by Prof. Martin Herbordt and Prof. Eshed Ohn-Bar, and I expect to graduate in August 2027. My compiler research is a collaboration with Red Hat, mentored by Sanjay Arora and Ulrich Drepper. Before BU, I studied Electrical Engineering at Sharif University of Technology, with a focus on digital systems.</p>
-  <p>I am open to research and engineering roles in machine learning, reinforcement learning, compilers, and systems.</p>
+  <p>I am a Computer Engineering PhD candidate at Boston University, advised by Prof. Martin Herbordt, and I expect to graduate in August 2027. My compiler research is a collaboration with Red Hat, mentored by Sanjay Arora and Ulrich Drepper. Before BU, I studied Electrical Engineering at Sharif University of Technology, with a focus on digital systems.</p>
+  <p>I am open to research and engineering roles in machine learning, reinforcement learning, ML systems, compilers, and systems.</p>
 </section>
 
 <section id="research">
@@ -131,11 +131,36 @@ nav .brand{white-space:nowrap}
       <p>A compiler turns code into a working program, and its settings change how small or fast that program is. I build AI that predicts the right settings for each program, so its very first guess already beats the compiler's standard choice, saving many slow trial builds.</p>
       <div class="who">with Prof. Martin Herbordt and Red Hat</div>
     </div>
+    <div class="card">
+      <h3>Serving LLM agents</h3>
+      <p>AI agents split one task into many model calls that run at once, and together they can overflow the GPU memory that holds each call's working state. I study where tasks should wait when that memory runs short, and build load control that lets more tasks finish on time.</p>
+      <div class="who">with Prof. Martin Herbordt</div>
+    </div>
   </div>
 </section>
 
 <section id="publications">
   <h2>Publications</h2>
+
+  <h3 class="sub">Preprints</h3>
+  <div class="pub fig">
+    <button class="thumb" type="button" title="Click to enlarge"><img src="img/cardea.png" alt="Tasks at the gate hold no KV blocks. Without admission (c), tasks in flight fill the KV cache and a final call stalls, while Cardea (d) makes new tasks wait at the gate once the number of tasks in flight reaches the cap." loading="lazy"></button>
+    <div class="body">
+    <div class="t">Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving</div>
+    <div class="a"><b>R. Sajjadinasab</b>, X. Yao, M. Herbordt</div>
+    <div class="v"><span class="tag">arXiv</span>2026 &middot; <a href="https://arxiv.org/abs/2612.45137">Paper</a></div>
+    <div class="sum">When agent tasks fan out into many parallel calls, they can overflow vLLM&rsquo;s KV cache. Cardea caps the number of tasks in flight based on each task&rsquo;s KV footprint, so tasks wait at the gate instead of inside the engine, raising the share of tasks that meet all latency targets by 20.5 points over first-come-first-served on average.</div>
+    </div>
+  </div>
+  <div class="pub fig">
+    <button class="thumb" type="button" title="Click to enlarge"><img src="img/clew.png" alt="Clew selects the entire candidate list before the first build. Clew embeds the unseen program (i) and estimates each flag's effect with its cost models (ii). The sign rule selects the first configuration (iii). Search fills the remaining slots (iv)." loading="lazy"></button>
+    <div class="body">
+    <div class="t">Clew: Using Predicted Flag Effects to Reduce Code Size</div>
+    <div class="a"><b>R. Sajjadinasab</b>, X. Yao, S. Arora, U. Drepper, M. Herbordt</div>
+    <div class="v"><span class="tag">arXiv</span>2026 &middot; <a href="https://arxiv.org/abs/2612.47047">Paper</a> &middot; <a href="https://github.com/RS9977/Clew">Code</a></div>
+    <div class="sum">Clew predicts the effect of each compiler flag on code size and turns on only the changes it expects to help. Its very first build is already 1.03% smaller than GCC&rsquo;s <code>-Oz</code> across 91 C programs, before trying anything.</div>
+    </div>
+  </div>
 
   <h3 class="sub">Under review</h3>
   <div class="pub fig">
@@ -145,15 +170,6 @@ nav .brand{white-space:nowrap}
     <div class="a"><b>R. Sajjadinasab</b>, E. Ohn-Bar</div>
     <div class="v"><span class="tag rev">Under review</span>2026</div>
     <div class="sum">Greg starts from a driving policy learned from demonstrations and keeps improving it with reinforcement learning: critic uncertainty decides what to learn from, a learned world model imagines future returns, and a KL regularizer keeps the policy close to what it already knew. It raises the Bench2Drive driving score from 84.28 to 92.03.</div>
-    </div>
-  </div>
-  <div class="pub fig">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/flagwise.png" alt="Flagwise overview: a frozen encoder embeds the program, a cost model predicts metrics for flag settings, per-flag signs give the first build and guided search fills later builds" loading="lazy"></button>
-    <div class="body">
-    <div class="t">Learned Compiler Flag Selection That Beats the Default from the First Build</div>
-    <div class="a"><b>R. Sajjadinasab</b>, S. Arora, M. Herbordt</div>
-    <div class="v"><span class="tag rev">Under review</span>2026</div>
-    <div class="sum">A learned model picks compiler settings for each program; its very first build is already smaller than the compiler's standard size setting, and a guided search improves it from there.</div>
     </div>
   </div>
   <div class="pub">
@@ -178,7 +194,7 @@ nav .brand{white-space:nowrap}
     <div class="t">Further Optimizations and Analysis of Smith-Waterman with Vector Extensions</div>
     <div class="a"><b>R. Sajjadinasab</b>, H. Rastaghi, H. Shahzad, S. Arora, U. Drepper, M. Herbordt</div>
     <div class="v"><span class="tag">IEEE IPDPSW</span>2024 &middot; <a href="https://par.nsf.gov/biblio/10568997">Paper</a></div>
-    <div class="sum">Speeds up Smith&ndash;Waterman sequence alignment with vector instructions by reorganizing memory along diagonals and packing work into SIMD vectors, about 6&times; faster than a naive version.</div>
+    <div class="sum">Speeds up Smith&ndash;Waterman sequence alignment with vector instructions by reorganizing memory along diagonals and packing work into SIMD vectors, up to 3.9&times; faster than the Parasail library.</div>
     </div>
   </div>
   <div class="pub fig">
