@@ -65,15 +65,15 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px soli
 /* publication cards with a figure: thumbnail column + text */
 .pub.fig{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);gap:18px;align-items:start;padding:14px}
 .pub.fig .body{min-width:0;padding:2px 4px 0 0}
-.thumb{display:block;width:fit-content;max-width:100%;justify-self:center;margin:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;position:relative;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
-.thumb img{display:block;max-width:100%;max-height:220px;width:auto;height:auto}
+.thumb{display:block;width:100%;max-width:calc(220px*var(--r) + 18px);justify-self:center;margin:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:zoom-in;position:relative;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.thumb img{display:block;width:100%;height:auto}
 .thumb:hover,.thumb:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .thumb::after{content:"";position:absolute;right:8px;bottom:8px;width:26px;height:26px;border-radius:6px;background:rgba(31,61,92,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3M11 8v6M8 11h6'/%3E%3C/svg%3E") center/16px no-repeat;opacity:0;transition:opacity .15s;pointer-events:none}
 .thumb:hover::after,.thumb:focus-visible::after{opacity:1}
 /* wide figures sit above the text at full width */
 .pub.fig.wide{grid-template-columns:minmax(0,1fr);gap:12px}
-.pub.fig.wide .thumb img{max-height:none}
+.pub.fig.wide .thumb{max-width:none}
 .pub.fig.wide .body{padding:0 4px}
 .pub .sum{font-size:14px;color:var(--muted);margin-top:6px}
 .pub .sum code{font-size:13px}
@@ -147,7 +147,7 @@ nav .brand{white-space:nowrap}
 
   <h3 class="sub">Preprints</h3>
   <div class="pub fig wide">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/cardea.png" alt="Tasks at the gate hold no KV blocks. Without admission (c), tasks in flight fill the KV cache and a final call stalls, while Cardea (d) makes new tasks wait at the gate once the number of tasks in flight reaches the cap." loading="lazy"></button>
+    <button class="thumb" style="--r:2.788" type="button" title="Click to enlarge"><img src="img/cardea.png" width="2147" height="770" alt="Tasks at the gate hold no KV blocks. Without admission (c), tasks in flight fill the KV cache and a final call stalls, while Cardea (d) makes new tasks wait at the gate once the number of tasks in flight reaches the cap." loading="lazy"></button>
     <div class="body">
     <div class="t">Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving</div>
     <div class="a"><b>R. Sajjadinasab</b>, X. Yao, M. Herbordt</div>
@@ -156,7 +156,7 @@ nav .brand{white-space:nowrap}
     </div>
   </div>
   <div class="pub fig wide">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/clew.png" alt="Clew selects the entire candidate list before the first build. Clew embeds the unseen program (i) and estimates each flag's effect with its cost models (ii). The sign rule selects the first configuration (iii). Search fills the remaining slots (iv)." loading="lazy"></button>
+    <button class="thumb" style="--r:2.921" type="button" title="Click to enlarge"><img src="img/clew.png" width="2135" height="731" alt="Clew selects the entire candidate list before the first build. Clew embeds the unseen program (i) and estimates each flag's effect with its cost models (ii). The sign rule selects the first configuration (iii). Search fills the remaining slots (iv)." loading="lazy"></button>
     <div class="body">
     <div class="t">Clew: Using Predicted Flag Effects to Reduce Code Size</div>
     <div class="a"><b>R. Sajjadinasab</b>, X. Yao, S. Arora, U. Drepper, M. Herbordt</div>
@@ -167,7 +167,7 @@ nav .brand{white-space:nowrap}
 
   <h3 class="sub">Under review</h3>
   <div class="pub fig wide">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/greg.png" alt="Greg method overview: a frozen backbone feeds reward and cost critics, a belief dynamics model and an actor; uncertainty prioritizes the replay buffer, imagined returns expand value targets, and a KL regularizer keeps the actor near the demonstration policy" loading="lazy"></button>
+    <button class="thumb" style="--r:2.289" type="button" title="Click to enlarge"><img src="img/greg.png" width="1600" height="699" alt="Greg method overview: a frozen backbone feeds reward and cost critics, a belief dynamics model and an actor; uncertainty prioritizes the replay buffer, imagined returns expand value targets, and a KL regularizer keeps the actor near the demonstration policy" loading="lazy"></button>
     <div class="body">
     <div class="t">Greg: A Guided Recipe for Efficient Reinforcement Fine-Tuning in Sensorimotor Driving</div>
     <div class="a"><b>R. Sajjadinasab</b>, E. Ohn-Bar</div>
@@ -183,7 +183,7 @@ nav .brand{white-space:nowrap}
 
   <h3 class="sub">Published</h3>
   <div class="pub fig">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/hpec.png" alt="Two-stage method: experiments reward edges of a flag graph, then a cut-off keeps the strongest flags" loading="lazy"></button>
+    <button class="thumb" style="--r:0.942" type="button" title="Click to enlarge"><img src="img/hpec.png" width="962" height="1021" alt="Two-stage method: experiments reward edges of a flag graph, then a cut-off keeps the strongest flags" loading="lazy"></button>
     <div class="body">
     <div class="t">A Graph-Based Algorithm for Optimizing GCC Compiler Flag Settings</div>
     <div class="a"><b>R. Sajjadinasab</b>, S. Arora, U. Drepper, A. Sanaullah, M. Herbordt</div>
@@ -192,7 +192,7 @@ nav .brand{white-space:nowrap}
     </div>
   </div>
   <div class="pub fig wide">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/smith-waterman.png" alt="Diagonal memory layout of the alignment matrix and vector assignment of matrix segments" loading="lazy"></button>
+    <button class="thumb" style="--r:6.167" type="button" title="Click to enlarge"><img src="img/smith-waterman.png" width="1400" height="227" alt="Diagonal memory layout of the alignment matrix and vector assignment of matrix segments" loading="lazy"></button>
     <div class="body">
     <div class="t">Further Optimizations and Analysis of Smith-Waterman with Vector Extensions</div>
     <div class="a"><b>R. Sajjadinasab</b>, H. Rastaghi, H. Shahzad, S. Arora, U. Drepper, M. Herbordt</div>
@@ -201,7 +201,7 @@ nav .brand{white-space:nowrap}
     </div>
   </div>
   <div class="pub fig">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/asce.png" alt="Time headways between human-driven, highly automated and connected automated vehicles" loading="lazy"></button>
+    <button class="thumb" style="--r:1.336" type="button" title="Click to enlarge"><img src="img/asce.png" width="1400" height="1048" alt="Time headways between human-driven, highly automated and connected automated vehicles" loading="lazy"></button>
     <div class="body">
     <div class="t">Modeling the Effect of Automated and Human-Driven Vehicles on the Performance of Intelligent Intersections</div>
     <div class="a">H. Mirzahossein, <b>R. Sajjadinasab</b>, I. Gholampour, A. Zamani</div>
@@ -210,7 +210,7 @@ nav .brand{white-space:nowrap}
     </div>
   </div>
   <div class="pub fig">
-    <button class="thumb" type="button" title="Click to enlarge"><img src="img/iet.png" alt="Hybrid model: wavelet denoising, GRUs and LSTMs on loop-detector data from three intersections" loading="lazy"></button>
+    <button class="thumb" style="--r:1.119" type="button" title="Click to enlarge"><img src="img/iet.png" width="1400" height="1251" alt="Hybrid model: wavelet denoising, GRUs and LSTMs on loop-detector data from three intersections" loading="lazy"></button>
     <div class="body">
     <div class="t">A Hybrid Deep and Machine Learning Model for Short-Term Traffic Volume Forecasting of Adjacent Intersections</div>
     <div class="a">H. Mirzahossein, I. Gholampour, <b>R. Sajjadinasab</b>, A. Zamani</div>
